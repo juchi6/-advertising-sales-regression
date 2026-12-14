@@ -83,6 +83,17 @@ npm run dev
 
 Open http://localhost:5173. The backend must be running for forecasts to appear.
 
+## Deploying
+
+The backend and frontend are hosted separately, and each reads the other's address from a setting:
+
+| Part | Host | Root directory | Commands | Setting |
+|---|---|---|---|---|
+| Backend | Render web service | `backend` | Build: `pip install -r requirements.txt`<br>Start: `uvicorn app:app --host 0.0.0.0 --port $PORT` | `ALLOWED_ORIGINS` = the frontend's address |
+| Frontend | Vercel project | `frontend` | Detected automatically (Vite) | `VITE_API_URL` = the backend's address |
+
+`backend/requirements.txt` is pinned to the versions the model was saved with, and `backend/.python-version` sets Python 3.13.7. Keep these in step if you retrain the model with newer packages.
+
 ## API
 
 `POST /predict`

@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
 
-const API_URL = 'http://localhost:8000/predict'
+// The backend's address. Set VITE_API_URL on the host; locally it defaults to the uvicorn dev server.
+const API_BASE = (import.meta.env.VITE_API_URL || 'http://localhost:8000').replace(/\/+$/, '')
+const API_URL = `${API_BASE}/predict`
 
 // Same limits as the backend: the range of the training data.
 const LIMITS = {
@@ -287,7 +289,10 @@ export default function App() {
           {error === 'offline' && (
             <div className="error-box">
               <p>The forecast server isn’t responding.</p>
-              <p>Start it from the backend folder with <code>uvicorn app:app --reload</code>, then move a slider.</p>
+              <p>
+                If it was idle, it may be starting up: wait up to a minute, then move a slider. Running it yourself?
+                Start it from the backend folder with <code>uvicorn app:app --reload</code>.
+              </p>
             </div>
           )}
           {error === 'range' && (

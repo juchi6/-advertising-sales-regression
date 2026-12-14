@@ -1,3 +1,4 @@
+import os
 from pathlib import Path
 
 import joblib
@@ -8,9 +9,18 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
 app = FastAPI()
+
+# Web addresses allowed to call this API, separated by commas.
+# Set ALLOWED_ORIGINS on the host to the frontend's address; locally it defaults to the Vite dev server.
+ALLOWED_ORIGINS = [
+    origin.strip().rstrip('/')
+    for origin in os.environ.get('ALLOWED_ORIGINS', 'http://localhost:5173').split(',')
+    if origin.strip()
+]
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=['http://localhost:5173'],
+    allow_origins=ALLOWED_ORIGINS,
     allow_methods=['*'],
     allow_headers=['*'],
 )
