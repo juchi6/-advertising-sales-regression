@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.ipynb_checkpoints/
+
+# Model files saved outside backend/model by mistake.
+# The real model, backend/model/sales_model.joblib, is committed so the backend runs after cloning.
+*.joblib
+!backend/model/sales_model.joblib
+
+# Node / Vite
+node_modules/
+dist/
+*.log
+
+# Secrets and local settings
+.env
+.env.*
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
