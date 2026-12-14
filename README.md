@@ -71,8 +71,6 @@ uvicorn app:app --reload
 
 The API runs at http://localhost:8000. Interactive docs are at http://localhost:8000/docs.
 
-Run this from inside `backend`. Starting it from another folder can load a different `app.py`.
-
 ### 4. Start the frontend
 
 In a second terminal:
