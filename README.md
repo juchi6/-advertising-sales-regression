@@ -2,6 +2,10 @@
 
 This project looks at how TV, radio and newspaper advertising relate to sales, using 200 past campaigns. A regression model is built and tested in a Jupyter notebook, then served by a FastAPI backend. A React page lets you set TV and radio spend with sliders and see the forecast sales, the likely range, and what more spend on each channel would do.
 
+**Try the app:** https://advertising-sales-regression.vercel.app/
+
+The backend runs on a free server that sleeps when idle, so the first forecast can take up to a minute to appear.
+
 ## Findings
 
 - **TV has diminishing returns.** Raising TV spend from 10 to 20 adds about 1.23 to sales; raising it from 200 to 210 adds only 0.33.
